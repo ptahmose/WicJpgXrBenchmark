@@ -26,7 +26,9 @@ The analysis uses `jxr_fast.etl` and `jxr_slow.etl`, processed locally with
 Windows Performance Toolkit `xperf`. Both record 12 logical processors and a
 1 ms CPU sampling period; neither reports lost events or buffers. The full
 captures are 19.424 s and 46.893 s respectively, including time outside the
-benchmark. The raw traces are not included here.
+benchmark. The raw traces are available in
+[ETL-traces.zip](https://github.com/ptahmose/WicJpgXrBenchmark/releases/download/v1.0.0/ETL-traces.zip),
+attached to the v1.0.0 GitHub release.
 
 Each trace contains one `WicJpgXrBenchmark.exe` process invoked without
 arguments. Its observed lifetime was 3.385 s in the fast trace and 7.102 s in
