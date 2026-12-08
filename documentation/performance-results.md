@@ -8,8 +8,8 @@ update-related regression in this setup.
 ## Context and method
 
 The first three runs used Windows 11 Enterprise LTSC 2024 in a VM on the same
-host, with the same virtual hardware and settings: respectively without
-updates, with some updates, and with all updates. The fourth ran on the
+host, with the same virtual hardware and settings, on recorded builds
+26100.9457, 26100.1742, and 26100.9974 respectively. The fourth ran on the
 physical host machine with Windows 11 Pro, Version 26H2 (OS Build 26300.10075).
 
 Each run used the WIC JPEG-XR benchmark with a generated 2048 x 2048 Gray16
@@ -27,10 +27,10 @@ are considered identical across runs, as confirmed by the submitter.
 
 | Run and reported environment | Min (ms) | Median (ms) | Mean +/- standard deviation (ms) | P95 (ms) | Max (ms) | Median throughput (MiB/s) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1: LTSC VM, without updates | 49.718 | 51.931 | 52.117 +/- 1.992 | 54.907 | 62.807 | 154.1 |
-| 2: LTSC VM, some updates | 48.168 | 51.105 | 51.027 +/- 1.330 | 53.356 | 54.458 | 156.5 |
-| 3: LTSC VM, all updates (bad case) | 114.238 | 116.999 | 117.266 +/- 2.069 | 121.829 | 121.829 | 68.4 |
-| 4: Windows 11 Pro 26H2, build 26300.10075, host (bad case) | 113.261 | 116.456 | 116.597 +/- 1.397 | 118.570 | 119.316 | 68.7 |
+| 1: LTSC VM, build 26100.9457 (fast) | 49.718 | 51.931 | 52.117 +/- 1.992 | 54.907 | 62.807 | 154.1 |
+| 2: LTSC VM, build 26100.1742 (fast) | 48.168 | 51.105 | 51.027 +/- 1.330 | 53.356 | 54.458 | 156.5 |
+| 3: LTSC VM, build 26100.9974 (slow) | 114.238 | 116.999 | 117.266 +/- 2.069 | 121.829 | 121.829 | 68.4 |
+| 4: Windows 11 Pro 26H2, build 26300.10075, host (slow) | 113.261 | 116.456 | 116.597 +/- 1.397 | 118.570 | 119.316 | 68.7 |
 
 Using run 2 as the baseline:
 
@@ -58,16 +58,20 @@ All DLL versions below include the suffix `WinBuild.160101.0800`.
 
 Run 4 reported OS build 26300 while both codec DLL versions were 26100-based.
 
-The reported update labels do not follow the captured version order: run 1
-("without updates") has UBR 9457 and WindowsCodecs.dll 26100.9457, while run 2
-("some updates") has UBR 1742 and WindowsCodecs.dll 26100.1591.
+Environments are identified by run number and the OS build recorded in the
+benchmark output. Build numbers describe the captured system state; they do
+not establish which updates were installed between runs.
+
+The benchmark output records fast decoding on builds 26100.1742 and
+26100.9457, and slow decoding on build 26100.9974. These observations do not
+identify the update that introduced the regression.
 
 ## Captured console output
 
 The following text transcribes the benchmark commands and output shown in the
 screenshots. Decimal separators are preserved as captured.
 
-### Run 1: LTSC VM, without updates
+### Run 1: LTSC VM, build 26100.9457 (fast)
 
 ```text
 c:\test>WicJpgXrBenchmark.exe
@@ -89,7 +93,7 @@ Max               : 62.807 ms
 Throughput        : 154.1 MiB/s (median)
 ```
 
-### Run 2: LTSC VM, some updates
+### Run 2: LTSC VM, build 26100.1742 (fast)
 
 ```text
 c:\test>WicJpgXrBenchmark.exe
@@ -111,7 +115,7 @@ Max               : 54,458 ms
 Throughput        : 156,5 MiB/s (median)
 ```
 
-### Run 3: LTSC VM, all updates
+### Run 3: LTSC VM, build 26100.9974 (slow)
 
 ```text
 c:\test>WicJpgXrBenchmark.exe
